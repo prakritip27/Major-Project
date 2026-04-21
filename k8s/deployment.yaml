@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: devops-portal-deployment
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: devops-portal
+  template:
+    metadata:
+      labels:
+        app: devops-portal
+    spec:
+      containers:
+      - name: devops-portal
+        image: prakriti01/devops-portal
+        ports:
+        - containerPort: 80
